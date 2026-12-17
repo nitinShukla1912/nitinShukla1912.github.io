@@ -1,52 +1,84 @@
 const newsData = [
   {
-    date: "Jan 2026",
-    text: "Currently developing HLA Typing Kit patent application - A cost-effective targeted NGS method for high-resolution HLA typing.",
+    year: 2026,
+    date: 'Aug 2026',
+    text: 'Joined ',
+    linkText: 'GBRC',
+    link: 'https://gbrc.gujarat.gov.in/',
+    suffix: ' as Project Research Scientist – II, leading multi-city wastewater virome surveillance, population genomics (2kTGP & Sports Genome Project), and syndromic NGS surveillance.',
+  },
+  {
+    year: 2026,
+    date: '2026',
+    text: 'First-author paper on The Gujarat Tribal Genome Project (2kTGP) published in ',
+    linkText: 'Nature Genetics',
+    link: 'https://doi.org/10.1038/s41588-026-02820-7',
+    suffix: '.',
+  },
+  {
+    year: 2026,
+    date: '2026',
+    text: 'Longitudinal wastewater virome surveillance study published in ',
+    linkText: 'npj Emerging Contaminants',
+    link: 'https://doi.org/10.1038/s44454-026-00035-3',
+    suffix: ' and featured by Nature India ("Gujarat sewage maps hidden waves of viral infection").',
+  },
+  {
+    year: 2026,
+    date: '2026',
+    text: 'Published first-author studies in ',
+    linkText: 'Infection, Genetics and Evolution',
+    link: 'https://doi.org/10.1016/j.meegid.2026.106036',
+    suffix: ' (aircraft wastewater virome), Microbiology Spectrum (2024 Chandipura virus outbreak), Nature Scientific Data (castor GCH-7 assemblies), and Frontiers in Medicine.',
+  },
+  {
+    year: 2026,
+    date: '2026',
+    text: 'Co-authored global wastewater surveillance standards in ',
+    linkText: 'PLOS Global Public Health',
+    link: 'https://doi.org/10.1371/journal.pgph.0006266',
+    suffix: ' and outbreak Vibrio cholerae genomics in Frontiers in Microbiology.',
+  },
+  {
+    year: 2025,
+    date: '2025',
+    text: 'Submitted patent application for a cost-effective targeted NGS method and kit for high-resolution 8-digit HLA typing. ',
+    linkText: 'See Patents',
+    link: '#patents',
+    suffix: '',
+  },
+  {
+    year: 2025,
+    date: '2025',
+    text: 'Presented wastewater surveillance poster at VIROCON-2025 (ICMR–NIV) and published XDR Salmonella Typhi genomics in ',
+    linkText: 'Microbiology Spectrum',
+    link: 'https://doi.org/10.1128/spectrum.02540-24',
+    suffix: '.',
+  },
+  {
+    year: 2024,
+    date: '2024',
+    text: 'Published first-author lncRNA–miRNA–mRNA transcriptome resource in ',
+    linkText: 'Nature Scientific Data',
+    link: 'https://doi.org/10.1038/s41597-024-03056-y',
+    suffix: ' and served on the organizing committee for the 48th ISHG Annual Meeting.',
+  },
+  {
+    year: 2023,
+    date: '2023',
+    text: 'Started Ph.D. in Biotechnology at Gujarat Technological University (GTU) and promoted to Senior Research Fellow at GBRC.',
+    linkText: null,
     link: null,
-    linkText: null
+    suffix: '',
   },
   {
-    date: "Dec 2025",
-    text: "Published wastewater surveillance research in Nature Scientific Data.",
-    link: "#publications",
-    linkText: "Read Paper"
+    year: 2021,
+    date: '2021',
+    text: 'Submitted 746 curated SARS-CoV-2 genomes to GISAID and NCBI SRA under ',
+    linkText: 'BioProject PRJNA625669',
+    link: 'https://www.ncbi.nlm.nih.gov/bioproject/PRJNA625669',
+    suffix: '.',
   },
-  {
-    date: "Nov 2024", 
-    text: "Published Enterobacter species study with machine learning in Microbiology Spectrum.",
-    link: "#publications",
-    linkText: "Read Paper"
-  },
-  {
-    date: "Sep 2024",
-    text: "Published ESBL/Carbapenemase surveillance study in BMC Genomics.",
-    link: "#publications", 
-    linkText: "Read Paper"
-  },
-  {
-    date: "Jul 2023",
-    text: "Published Klebsiella pneumoniae research in Frontiers in Microbiology.",
-    link: "#publications",
-    linkText: "Read Paper"
-  },
-  {
-    date: "Mar 2022",
-    text: "Published chlorine resistance study in Microbiology Spectrum.",
-    link: "#publications",
-    linkText: "Read Paper"
-  },
-  {
-    date: "Jan 2021",
-    text: "Submitted 746 curated SARS-CoV-2 genomes to GISAID and NCBI.",
-    link: "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA625669",
-    linkText: "Bioproject PRJNA625669"
-  },
-  {
-    date: "Dec 2020",
-    text: "Started PhD in Applied Sciences & Technology at Gujarat Technology University focusing on wastewater-based epidemiology.",
-    link: null,
-    linkText: null
-  }
 ];
 
 export default newsData;
