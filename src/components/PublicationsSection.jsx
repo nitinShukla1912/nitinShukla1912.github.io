@@ -1,172 +1,173 @@
 import React, { memo, useMemo, useState } from 'react';
-import publicationsBib from '../data/publicationsBib.js';
+import publicationsBib, { scholarMetrics } from '../data/publicationsBib.js';
 
-// Journal badge color mapping
-const getBadgeColor = (journal) => {
-  const colors = {
-    'Agriculture': '#4ade80',
-    'Preprint': '#3b82f6',
-    'Microbiology Spectrum': '#f97316',
-    'New Biotechnology': '#8b5cf6',
-    'Applied Microbiology and Biotechnology': '#06b6d4',
-    'Scientific Data': '#0891b2',
-    'Frontiers in Plant Science': '#22c55e',
-    'Frontiers in Genetics': '#10b981',
-    'BMC genomics': '#0891b2',
-    'Molecular biology and evolution': '#ec4899',
-    'Frontiers in Physiology': '#14b8a6',
-    'npj Emerging Contaminants': '#0ea5e9',
-    'PLOS Global Public Health': '#a855f7'
-  };
-  return colors[journal] || '#6b7280';
+const highlightSelf = (authors) => {
+  const parts = authors.split(/(Nitin B\. Shukla|Nitin Shukla)/g);
+  return parts.map((part, idx) =>
+    part === 'Nitin Shukla' || part === 'Nitin B. Shukla' ? (
+      <strong key={idx} className="author-self">
+        {part}
+      </strong>
+    ) : (
+      <React.Fragment key={idx}>{part}</React.Fragment>
+    )
+  );
 };
 
-// Get shorter badge label for display
-const getBadgeLabel = (journal) => {
-  const labels = {
-    'Applied Microbiology and Biotechnology': 'Appl Microbiol Biotech',
-    'Microbiology Spectrum': 'Microbiol Spectrum',
-    'New Biotechnology': 'New Biotech',
-    'Scientific Data': 'Sci Data',
-    'Frontiers in Plant Science': 'Front Plant Sci',
-    'Frontiers in Genetics': 'Front Genetics',
-    'Frontiers in Physiology': 'Front Physiology',
-    'Molecular biology and evolution': 'Mol Biol Evol',
-    'BMC genomics': 'BMC Genomics',
-    'Preprint': 'Preprint',
-    'Agriculture': 'Agriculture',
-    'npj Emerging Contaminants': 'npj Emerg Contam',
-    'PLOS Global Public Health': 'PLOS Glob Public Health',
-  };
-  return labels[journal] || journal;
-};
-
-// Function to truncate author list
-const getAuthorsDisplay = (authors, isExpanded) => {
-  const authorList = authors.split(',').map(a => a.trim());
-
-  if (authorList.length <= 3) {
-    return authors;
-  }
-
-  if (isExpanded) {
-    return authors;
-  }
-
-  // Show first 3 authors and count the rest
-  const firstThree = authorList.slice(0, 3).join(', ');
-  const remaining = authorList.length - 3;
-  return { firstThree, remaining };
-};
-
-// Memoized publication item component
-const PublicationItem = memo(({ pub }) => {
-  const [isExpanded, setIsExpanded] = useState(false);
+const PublicationRow = memo(({ pub, isYearStart }) => {
   const [showBib, setShowBib] = useState(false);
-  const badgeColor = getBadgeColor(pub.journal);
-  const badgeLabel = getBadgeLabel(pub.journal);
+  const [copied, setCopied] = useState(false);
 
-  // Split authors for staggered animation
-  const authorList = pub.authors.split(',').map(a => a.trim());
-  const shouldTruncate = authorList.length > 3;
-  const displayedAuthors = shouldTruncate && !isExpanded ? authorList.slice(0, 3) : authorList;
-  const hiddenCount = shouldTruncate ? authorList.length - 3 : 0;
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(pub.bibtex);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   return (
-    <div className="pub-entry-simple">
-      <div
-        className="pub-badge"
-        style={{ backgroundColor: badgeColor }}
-        title={pub.journal} // Show full journal name on hover
-      >
-        {badgeLabel}
-      </div>
-
-      <div className="pub-content-simple">
-        <h3 className="pub-title-simple">{pub.title}</h3>
-
-        <p className="pub-authors-simple">
-          {displayedAuthors.map((author, index) => (
-            <span
-              key={index}
-              className={isExpanded && index >= 3 ? 'author-reveal' : ''}
-              style={isExpanded && index >= 3 ? {
-                animationDelay: `${(index - 3) * 0.1}s`
-              } : {}}
-            >
-              {author}
-              {index < displayedAuthors.length - 1 && ', '}
-            </span>
-          ))}
-          {shouldTruncate && !isExpanded && (
-            <>
-              {', and '}
-              <button
-                className="expand-authors-link"
-                onClick={() => setIsExpanded(true)}
-              >
-                {hiddenCount} more author{hiddenCount > 1 ? 's' : ''}
-              </button>
-            </>
+    <article className={`pub-row ${isYearStart ? 'year-start' : ''}`}>
+      <div className="pub-year">{pub.year}</div>
+      <div className="pub-body">
+        <h3 className="pub-title">
+          <a href={pub.url || pub.scholarUrl} target="_blank" rel="noopener noreferrer">
+            {pub.title}
+          </a>
+        </h3>
+        <p className="pub-authors">{highlightSelf(pub.authors)}</p>
+        <div className="pub-meta">
+          <span className="pub-venue">{pub.venueDetails || pub.journal}</span>
+          {pub.firstAuthor && <span className="pub-pill pub-pill-accent">First Author</span>}
+          {pub.citations > 0 && <span className="pub-pill">Cited by {pub.citations}</span>}
+        </div>
+        <div className="pub-actions">
+          {pub.url && pub.url.includes('doi.org') && (
+            <a href={pub.url} target="_blank" rel="noopener noreferrer" className="pub-btn">
+              DOI
+            </a>
           )}
-        </p>
-
-        <p className="pub-venue-simple">
-          <em>{pub.journal}</em>, {pub.year}
-        </p>
-
-        <div className="pub-buttons">
-          {pub.url && (
-            <a
-              href={pub.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pub-action-btn"
-            >
-              HTML
+          {pub.scholarUrl && (
+            <a href={pub.scholarUrl} target="_blank" rel="noopener noreferrer" className="pub-btn">
+              Scholar
             </a>
           )}
           <button
-            className="pub-action-btn"
-            onClick={() => setShowBib(!showBib)}
+            type="button"
+            className="pub-btn"
+            onClick={() => setShowBib((v) => !v)}
+            aria-expanded={showBib}
           >
-            BIB
+            {showBib ? 'Hide BibTeX' : 'BibTeX'}
           </button>
         </div>
 
         {showBib && (
-          <div className="bibtex-container">
-            <pre className="bibtex-code">{pub.bibtex}</pre>
+          <div className="bibtex-box">
+            <div className="bibtex-bar">
+              <span>BibTeX</span>
+              <button type="button" className="bibtex-copy" onClick={handleCopy}>
+                {copied ? 'Copied' : 'Copy'}
+              </button>
+            </div>
+            <pre>{pub.bibtex}</pre>
           </div>
         )}
       </div>
-
-      <div className="pub-year-display">{pub.year}</div>
-    </div>
+    </article>
   );
 });
 
-PublicationItem.displayName = 'PublicationItem';
+PublicationRow.displayName = 'PublicationRow';
 
 const PublicationsSection = () => {
-  // Sort publications by year (newest first)
-  const publications = useMemo(
-    () => publicationsBib.sort((a, b) => b.year - a.year),
+  const [filter, setFilter] = useState('selected');
+
+  const sortedPubs = useMemo(
+    () => [...publicationsBib].sort((a, b) => b.year - a.year || b.citations - a.citations),
     []
   );
 
-  return (
-    <section id="publications" className="publications-section">
-      <div className="section-container">
-        <h2 className="section-title">publications</h2>
-        <p className="publications-subtitle">
-          publications by categories in reversed chronological order
-        </p>
+  const selectedCount = useMemo(() => sortedPubs.filter((p) => p.selected).length, [sortedPubs]);
+  const firstAuthorCount = useMemo(
+    () => sortedPubs.filter((p) => p.firstAuthor).length,
+    [sortedPubs]
+  );
 
-        <div className="publications-list-simple">
-          {publications.map((pub, index) => (
-            <PublicationItem key={pub.id || index} pub={pub} />
-          ))}
+  const visiblePubs = useMemo(() => {
+    if (filter === 'selected') return sortedPubs.filter((p) => p.selected);
+    if (filter === 'first') return sortedPubs.filter((p) => p.firstAuthor);
+    return sortedPubs;
+  }, [filter, sortedPubs]);
+
+  return (
+    <section id="publications" className="journal">
+      <div className="page">
+        <div className="sec-head">
+          <h2 className="sec-title">Publications</h2>
+          <a
+            href={scholarMetrics.profileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="sec-more"
+          >
+            Google Scholar &rarr;
+          </a>
+        </div>
+
+        <div className="pub-toolbar">
+          <div className="filter-tabs" role="tablist" aria-label="Filter publications">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={filter === 'selected'}
+              className={`filter-tab ${filter === 'selected' ? 'active' : ''}`}
+              onClick={() => setFilter('selected')}
+            >
+              Selected ({selectedCount})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={filter === 'all'}
+              className={`filter-tab ${filter === 'all' ? 'active' : ''}`}
+              onClick={() => setFilter('all')}
+            >
+              All ({sortedPubs.length})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={filter === 'first'}
+              className={`filter-tab ${filter === 'first' ? 'active' : ''}`}
+              onClick={() => setFilter('first')}
+            >
+              First Author ({firstAuthorCount})
+            </button>
+          </div>
+
+          <div className="scholar-stats" aria-label="Google Scholar citation metrics">
+            <span>
+              <strong>{scholarMetrics.citations}</strong> citations
+            </span>
+            <span className="stat-dot" aria-hidden="true">·</span>
+            <span>
+              <strong>{scholarMetrics.hIndex}</strong> h-index
+            </span>
+            <span className="stat-dot" aria-hidden="true">·</span>
+            <span>
+              <strong>{scholarMetrics.i10Index}</strong> i10-index
+            </span>
+          </div>
+        </div>
+
+        <div className="pub-list">
+          {visiblePubs.map((pub, idx) => {
+            const isYearStart = idx > 0 && pub.year !== visiblePubs[idx - 1].year;
+            return <PublicationRow key={pub.id} pub={pub} isYearStart={isYearStart} />;
+          })}
         </div>
       </div>
     </section>

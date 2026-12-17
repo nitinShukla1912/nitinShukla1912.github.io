@@ -1,12 +1,12 @@
 import React from 'react';
-import './App.css';
+import './styles/editorial.css';
 
 import Navbar from './components/Navbar';
 import HeroAboutSection from './components/HeroAboutSection';
 import PublicationsSection from './components/PublicationsSection';
 import ProjectsSection from './components/ProjectsSection';
-import PatentsSection from './components/PatentsSection';
 import CVSection from './components/CVSection';
+import PatentsSection from './components/PatentsSection';
 import Footer from './components/Footer';
 
 function App() {
@@ -17,8 +17,8 @@ function App() {
         <HeroAboutSection />
         <PublicationsSection />
         <ProjectsSection />
-        <PatentsSection />
         <CVSection />
+        <PatentsSection />
       </main>
       <Footer />
     </div>
